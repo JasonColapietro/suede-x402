@@ -1,13 +1,13 @@
 ---
 layout: default
-title: "Suede x402 Media API: Pay-Per-Call Music, Video and Image"
-description: "Three pay-per-call media APIs over x402: music for $0.50, video for $4.99, and image for $0.15. USDC on Base, no API key."
+title: "x402 API for AI Music, Video and Image Generation | Suede"
+description: "Pay-per-call x402 API for AI music ($0.50), video ($4.99) and image ($0.15) generation. Each call is paid in USDC on Base. No API key, no account."
 permalink: /
 ---
 
-# Suede x402 Media API
+# Suede x402 Media API: AI music, video and image generation, paid per call
 
-Suede exposes three public, machine-payable media products. Each route quotes its current price in an HTTP `402 Payment Required` response and settles in USDC on Base.
+Suede exposes three public, machine-payable media products: an AI music generation API, an AI video generation API and an AI image generation API. Each route quotes its current price in an HTTP `402 Payment Required` response and settles in USDC on Base, so any agent or app with a funded wallet can buy a song, a clip or an image in one request, with no API key and no account.
 
 ## Current public inventory
 
@@ -287,6 +287,16 @@ This block is listing metadata, not payment terms. Prices appear there as displa
 - No paid request is required to verify inventory, amount, asset, network, or receiver.
 - Asynchronous execution is the default for paid callers on all three routes. A client that expects the finished asset in the paid response will misread every successful call.
 
+## Who uses the x402 media API
+
+- **AI agents that make content.** A marketing, social or video agent buys a soundtrack, a clip or a cover image mid-task and pays from its own wallet, with no human signing up for a plan.
+- **Apps that need generation on demand.** Pay per call instead of a monthly seat, and read the exact price from the 402 challenge before spending anything.
+- **x402 directories and catalogs.** The well-known document, the OpenAPI 3.1 description and the `marketplace` block give a crawler everything it needs to list the three routes.
+
+## Sell your own x402 API
+
+The same rail that sells these three routes sells yours. [Suede Agent Studio](https://suedeai.app/) builds AI agents on a visual canvas, and its [x402 agent builder](https://suedeai.app/x402-agent-builder) sets a price per call and publishes the agent as a paid x402 endpoint that other agents pay in USDC on Base. List it on the [AI agent marketplace with built-in payments](https://suedeai.app/ai-agent-marketplace-payments), and see everything Suede builds at [suedeai.ai](https://suedeai.ai/).
+
 ## Frequently asked questions
 
 **Do I need an API key or account?**
@@ -309,6 +319,9 @@ USDC on Base. The current USDC contract is `0x833589fCD6eDb6E08f4c7C32D4f71b54bd
 
 **Which price is authoritative?**
 The amount in the current 402 challenge. This page mirrors the live values as of August 22, 2026.
+
+**Can I sell my own API or agent over x402?**
+Yes. Build it in [Suede Agent Studio](https://suedeai.app/), set a price per call with the [x402 agent builder](https://suedeai.app/x402-agent-builder), and publish it as a paid x402 endpoint.
 
 **Where are the machine-readable schemas?**
 Use the [well-known discovery document](https://app.suedeai.ai/.well-known/x402.json), the [OpenAPI 3.1 description](https://app.suedeai.ai/openapi.json), or the [developer documentation](https://app.suedeai.ai/developers). Each 402 challenge also carries an `outputSchema` for the route you called.
@@ -333,6 +346,7 @@ Use the [well-known discovery document](https://app.suedeai.ai/.well-known/x402.
   ],
   "provider": {
     "@type": "Organization",
+    "@id": "https://suedeai.ai/#organization",
     "name": "Suede",
     "alternateName": ["Suede AI", "Suede Labs"],
     "url": "https://suedeai.ai"
@@ -362,6 +376,88 @@ Use the [well-known discovery document](https://app.suedeai.ai/.well-known/x402.
       "price": "0.15",
       "priceCurrency": "USD",
       "url": "https://app.suedeai.ai/agent/image"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://x402.suedeai.ai/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need an API key or account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The 402 challenge carries the payment terms for a single request."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did my paid call return a job id instead of the asset?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That is the expected response. Renders take minutes and payment clients time out at around 30 seconds, so a PAYMENT-SIGNATURE request queues the job and returns a pollUrl. GET that URL until the job finishes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does polling cost another payment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The render is charged when the job is created. All three poll routes are unpriced and unauthenticated."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get the old blocking behaviour back?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add ?async=false to the paid request. Your client then has to hold the connection open for the full render, which is why it is not the default."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I retry a paid call without paying twice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Send an X-Idempotency-Key header on the paid POST and reuse it for every retry of that purchase. The same key with the same body replays the original response instead of charging again. The length of the replay window is not published."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which asset and network are used?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "USDC on Base. The current USDC contract is 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913. Read the accepted network identifiers from the live challenge."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which price is authoritative?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The amount in the current 402 challenge. This page mirrors the live values as of August 22, 2026."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I sell my own API or agent over x402?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Build it in Suede Agent Studio at suedeai.app, set a price per call with the x402 agent builder, and publish it as a paid x402 endpoint."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where are the machine-readable schemas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the well-known discovery document at https://app.suedeai.ai/.well-known/x402.json, the OpenAPI 3.1 description at https://app.suedeai.ai/openapi.json, or the developer documentation at https://app.suedeai.ai/developers. Each 402 challenge also carries an outputSchema for the route you called."
+      }
     }
   ]
 }
