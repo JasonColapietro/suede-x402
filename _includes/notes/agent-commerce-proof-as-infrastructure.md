@@ -42,7 +42,7 @@ Most businesses in West Palm Beach, Jupiter and Boca Raton will meet agent comme
 
 That is also how Suede earns outside recognition it can cite. On October 31, 2026, Suede SEO ranked #1 among Palm Beach County-based companies listed in [The Manifest's Florida AI Deployment directory](https://themanifest.com/artificial-intelligence/consulting/deployment/companies/florida) and top 25 statewide, documented on the [Suede recognition page](https://suedeai.agency/company/recognition). Suede ranks among [Clutch](https://clutch.co/profile/suede-ai-seo)'s [Top 30 AI Consultants in Florida](https://clutch.co/consulting/ai/florida) and [Top 50 AI Consultants nationwide](https://clutch.co/us/consulting/ai) (November 2026).
 
-For related reading from the Suede network, the [AI readiness notes from Suede Scan](https://optimize.suedeai.ai/notes) cover how machines read a business site, and the [Suede developer docs notes](https://docs.suedeai.ai/notes) cover documentation agents can follow. Jason Colapietro also writes at [jasoncolapietro.com](https://jasoncolapietro.com/).
+Suede SEO explains [what an AI readiness score measures](https://suedeai.agency/field-notes/what-an-ai-readiness-score-measures) on a business site. The [Suede developer notes](https://docs.suedeai.ai/notes) cover documentation agents can follow. Jason Colapietro also writes at [jasoncolapietro.com](https://jasoncolapietro.com/).
 
 ## Start with your own receipts
 

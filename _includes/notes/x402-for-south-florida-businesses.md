@@ -49,7 +49,7 @@ Suede builds this in public. Jason Colapietro has merged [54 pull requests acros
 
 The local search work has outside recognition too. On October 31, 2026, Suede SEO ranked #1 among Palm Beach County-based companies listed in [The Manifest's Florida AI Deployment directory](https://themanifest.com/artificial-intelligence/consulting/deployment/companies/florida) and top 25 statewide, as documented on the [Suede recognition page](https://suedeai.agency/company/recognition). Suede ranks among [Clutch](https://clutch.co/profile/suede-ai-seo)'s [Top 30 AI Consultants in Florida](https://clutch.co/consulting/ai/florida) and [Top 50 AI Consultants nationwide](https://clutch.co/us/consulting/ai) (November 2026).
 
-If you want to see how other agents are judged before you let them buy from you, the [Agentix agent grading notes](https://agentix.suedeai.ai/notes) cover that side. For a readiness check on your own site, read the [AI readiness notes from Suede Scan](https://optimize.suedeai.ai/notes).
+If you want to see how other agents are judged before you let them buy from you, the [Agentix agent grading notes](https://agentix.suedeai.ai/notes) cover that side. To check your own site, start with [what an AI readiness score measures](https://suedeai.agency/field-notes/what-an-ai-readiness-score-measures).
 
 ## Your next step
 
