@@ -1,7 +1,7 @@
 ---
 layout: null
 permalink: /llms-full.txt
-last_modified_at: 2026-11-15
+last_modified_at: 2026-12-13
 sitemap: false
 ---
 {%- assign notes = site.pages | where: "layout", "note" | sort: "note_order" -%}

@@ -59,18 +59,20 @@
         &middot; <a href="https://app.suedeai.ai/developers">Developer docs</a>
       </nav>
 
-      {{ content }}
+      <main id="main-content">
+        {{ content }}
+      </main>
 
       {% include built-by.html %}
 
-      <div class="footer border-top border-gray-light mt-5 pt-3 text-gray">
+      <footer class="footer border-top border-gray-light mt-5 pt-3 text-gray">
         <a href="{{ "/notes/" | relative_url }}">Notes</a>
         &middot; <a href="https://suedeai.ai/privacy">Privacy</a>
         &middot; <a href="https://suedeai.ai/contact">Contact</a>
         {%- if site.github.private != true and site.github.license %}
         &middot; This site is open source. {% github_edit_link "Improve this page" %}.
         {%- endif %}
-      </div>
+      </footer>
     </div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js" integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
     <script>anchors.add();</script>

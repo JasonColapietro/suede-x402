@@ -56,6 +56,24 @@ const body = (slug) => readFileSync(join(ROOT, "_includes", "notes", `${slug}.md
 const words = (md) =>
   md.replace(/\]\([^)]*\)/g, "]").replace(/[`*#|>\[\]-]/g, " ").split(/\s+/).filter(Boolean).length;
 
+const revised = ["agent-commerce-proof-as-infrastructure", "x402-for-south-florida-businesses"];
+const modified = (slug) => revised.includes(slug) ? "2026-12-13" : "2026-11-15";
+
+test("the shared template exposes a single main region and current Suede resources", () => {
+  const layout = readFileSync(join(ROOT, "_layouts/default.html"), "utf8");
+  const links = readFileSync(join(ROOT, "_includes/built-by.html"), "utf8");
+  assert.match(layout, /<main id="main-content">\s*\{\{ content \}\}\s*<\/main>/);
+  assert.match(layout, /<footer\b[\s\S]*?<\/footer>/);
+  assert.match(links, /href="https:\/\/suedeai\.agency\/audit">Free GEO audit/);
+  assert.match(links, /href="https:\/\/suedeai\.agency\/field-notes">Suede SEO field notes/);
+  for (const md of [links, ...notes.map(({ fm }) => body(fm.slug))]) {
+    assert.doesNotMatch(md, /optimize\.suedeai\.ai|https:\/\/suedeai\.ai\/seo["\)]/);
+  }
+  for (const slug of revised) {
+    assert.ok(body(slug).includes("(https://suedeai.agency/field-notes/what-an-ai-readiness-score-measures)"));
+  }
+});
+
 test("the depth articles exist as notes", () => {
   const slugs = notes.map((n) => n.fm.slug);
   for (const slug of DEPTH) assert.ok(slugs.includes(slug), `missing note ${slug}`);
@@ -78,7 +96,7 @@ for (const { file, fm } of notes) {
       `description length ${fm.description.length}`,
     );
     assert.match(fm.date_published, /^2026-11-1[45]$/);
-    assert.equal(fm.last_modified_at, "2026-11-15");
+    assert.equal(fm.last_modified_at, modified(fm.slug));
     assert.ok(existsSync(join(ROOT, "_includes", "notes", `${fm.slug}.md`)), "body include exists");
   });
 
@@ -131,11 +149,19 @@ test("built site: sitemap, notes index, llms-full and JSON-LD", { skip: !built &
   const sitemap = readFileSync(join(SITE_DIR, "sitemap.xml"), "utf8");
   const index = readFileSync(join(SITE_DIR, "notes", "index.html"), "utf8");
   const full = readFileSync(join(SITE_DIR, "llms-full.txt"), "utf8");
+  for (const file of ["index.html", "notes/index.html", ...notes.map(({ fm }) => `notes/${fm.slug}/index.html`)]) {
+    const html = readFileSync(join(SITE_DIR, file), "utf8");
+    assert.equal((html.match(/<main\b/g) || []).length, 1, file);
+    assert.match(html, /<main id="main-content">[\s\S]*?<h1\b[\s\S]*?<\/main>/);
+    assert.ok(html.includes('href="https://suedeai.agency/audit"'), file);
+    assert.doesNotMatch(html, /optimize\.suedeai\.ai/);
+  }
+  assert.doesNotMatch(full, /optimize\.suedeai\.ai/);
   for (const { fm } of notes) {
     const url = `${ORIGIN}/notes/${fm.slug}/`;
     const entry = sitemap.match(new RegExp(`<loc>${url}</loc>\\s*<lastmod>([^<]+)</lastmod>`));
     assert.ok(entry, `sitemap lists ${url}`);
-    assert.match(entry[1], /^2026-11-15/);
+    assert.equal(entry[1].slice(0, 10), modified(fm.slug));
     assert.ok(index.includes(`href="/notes/${fm.slug}/"`), `notes index links ${fm.slug}`);
     assert.ok(full.includes(`URL: ${url}`), `llms-full carries ${fm.slug}`);
 
@@ -148,6 +174,7 @@ test("built site: sitemap, notes index, llms-full and JSON-LD", { skip: !built &
     const post = ld.find((n) => n["@type"] === "BlogPosting");
     assert.ok(post, "BlogPosting present");
     assert.equal(post.datePublished, fm.date_published);
+    assert.equal(post.dateModified, modified(fm.slug));
     assert.deepEqual(post.author, { "@id": "https://suedeai.ai/founder#person" });
     assert.deepEqual(post.publisher, { "@id": "https://suedeai.ai/#organization" });
     assert.ok(ld.some((n) => n["@type"] === "BreadcrumbList"), "BreadcrumbList present");
